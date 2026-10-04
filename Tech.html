@@ -1,0 +1,1873 @@
+<!DOCTYPE html>
+<html lang="km">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>FoodStore - Food & Drinks</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f8f9fa;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        button {
+            font-family: inherit;
+            cursor: pointer;
+        }
+
+        .navbar {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+
+            padding: 15px 7%;
+
+            background: #fff;
+            box-shadow: 0 2px 15px rgba(0, 0, 0, 0.08);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+
+            font-size: 24px;
+            font-weight: bold;
+            color: #ff5722;
+        }
+
+        .logo-icon {
+            width: 45px;
+            height: 45px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            background: #ff5722;
+            color: #fff;
+            border-radius: 50%;
+
+            font-size: 22px;
+        }
+
+        .logo-text small {
+            display: block;
+            font-size: 11px;
+            color: #777;
+            font-weight: normal;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 28px;
+        }
+
+        .nav-links a {
+            color: #333;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #ff5722;
+        }
+
+        .cart-btn {
+            border: none;
+            background: #ff5722;
+            color: #fff;
+
+            padding: 11px 18px;
+            border-radius: 25px;
+
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .cart-btn:hover {
+            background: #e64a19;
+            transform: translateY(-2px);
+        }
+
+        #cartCount {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+
+            width: 22px;
+            height: 22px;
+
+            margin-left: 5px;
+
+            background: #fff;
+            color: #ff5722;
+
+            border-radius: 50%;
+            font-size: 12px;
+        }
+
+        .hero {
+            position: relative;
+            height: 500px;
+            overflow: hidden;
+        }
+
+        .slide {
+            position: absolute;
+            inset: 0;
+
+            display: flex;
+            align-items: center;
+
+            padding: 0 8%;
+
+            background-size: cover;
+            background-position: center;
+
+            opacity: 0;
+            transition: opacity 0.8s ease;
+        }
+
+        .slide.active {
+            opacity: 1;
+        }
+
+        .slide::before {
+            content: "";
+
+            position: absolute;
+            inset: 0;
+
+            background: rgba(0, 0, 0, 0.45);
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            color: #fff;
+            max-width: 600px;
+        }
+
+        .hero-content h1 {
+            font-size: 52px;
+            margin-bottom: 15px;
+        }
+
+        .hero-content p {
+            font-size: 19px;
+            margin-bottom: 25px;
+        }
+
+        .hero-btn {
+            display: inline-block;
+
+            padding: 13px 25px;
+
+            background: #ff5722;
+            color: #fff;
+
+            border-radius: 30px;
+
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .hero-btn:hover {
+            background: #e64a19;
+            transform: translateY(-2px);
+        }
+
+        .slider-dots {
+            position: absolute;
+            bottom: 25px;
+            left: 50%;
+
+            transform: translateX(-50%);
+
+            display: flex;
+            gap: 8px;
+
+            z-index: 5;
+        }
+
+        .dot {
+            width: 11px;
+            height: 11px;
+
+            border: none;
+            border-radius: 50%;
+
+            background: rgba(255, 255, 255, 0.5);
+        }
+
+        .dot.active {
+            background: #fff;
+        }
+
+        .section {
+            padding: 70px 7%;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .section-title h2 {
+            font-size: 34px;
+            color: #222;
+            margin-bottom: 8px;
+        }
+
+        .section-title p {
+            color: #777;
+        }
+
+        .categories {
+            display: grid;
+            grid-template-columns: repeat(6, 1fr);
+            gap: 20px;
+        }
+
+        .category-card {
+            background: #fff;
+            padding: 25px 15px;
+
+            text-align: center;
+
+            border-radius: 15px;
+
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.06);
+
+            transition: 0.3s;
+        }
+
+        .category-card:hover {
+            transform: translateY(-7px);
+        }
+
+        .category-icon {
+            font-size: 40px;
+            margin-bottom: 10px;
+        }
+
+        .category-card h3 {
+            font-size: 16px;
+        }
+
+        .search-box {
+            max-width: 550px;
+            margin: 0 auto 40px;
+            position: relative;
+        }
+
+        .search-box input {
+            width: 100%;
+
+            padding: 15px 20px;
+
+            border: 1px solid #ddd;
+            border-radius: 30px;
+
+            outline: none;
+            font-size: 15px;
+        }
+
+        .search-box input:focus {
+            border-color: #ff5722;
+        }
+
+        .products {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 25px;
+        }
+
+        .product-card {
+            background: #fff;
+
+            border-radius: 15px;
+            overflow: hidden;
+
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.07);
+
+            transition: 0.3s;
+        }
+
+        .product-card:hover {
+            transform: translateY(-6px);
+        }
+
+        .product-image {
+            width: 100%;
+            height: 210px;
+            object-fit: cover;
+        }
+
+        .product-info {
+            padding: 18px;
+        }
+
+        .product-info h3 {
+            margin-bottom: 8px;
+            color: #222;
+        }
+
+        .product-description {
+            color: #777;
+            font-size: 14px;
+            margin-bottom: 12px;
+        }
+
+        .product-bottom {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .price {
+            color: #ff5722;
+            font-size: 20px;
+            font-weight: bold;
+        }
+
+        .add-cart {
+            border: none;
+
+            padding: 9px 13px;
+
+            background: #ff5722;
+            color: #fff;
+
+            border-radius: 20px;
+
+            font-size: 13px;
+            font-weight: bold;
+
+            transition: 0.3s;
+        }
+
+        .add-cart:hover {
+            background: #e64a19;
+        }
+
+        .coming-soon {
+            background: #fff5f0;
+        }
+
+        .coming-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 25px;
+        }
+
+        .coming-card {
+            background: #fff;
+            padding: 25px;
+
+            text-align: center;
+
+            border-radius: 15px;
+
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .coming-card .icon {
+            font-size: 45px;
+            margin-bottom: 10px;
+        }
+
+        .coming-card h3 {
+            margin-bottom: 8px;
+        }
+
+        .coming-card p {
+            color: #777;
+            font-size: 14px;
+        }
+
+        .benefits {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 25px;
+        }
+
+        .benefit-card {
+            padding: 30px 20px;
+
+            text-align: center;
+
+            background: #fff;
+
+            border-radius: 15px;
+
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.06);
+        }
+
+        .benefit-icon {
+            font-size: 40px;
+            margin-bottom: 12px;
+        }
+
+        .benefit-card h3 {
+            margin-bottom: 8px;
+        }
+
+        .benefit-card p {
+            color: #777;
+            font-size: 14px;
+        }
+
+        footer {
+            background: #222;
+            color: #fff;
+            padding: 45px 7% 20px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr;
+            gap: 40px;
+
+            margin-bottom: 30px;
+        }
+
+        .footer-logo {
+            font-size: 25px;
+            color: #ff5722;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        footer p {
+            color: #bbb;
+        }
+
+        .footer-links h3 {
+            margin-bottom: 15px;
+        }
+
+        .footer-links a {
+            display: block;
+            color: #bbb;
+            margin-bottom: 8px;
+        }
+
+        .footer-links a:hover {
+            color: #ff5722;
+        }
+
+        .copyright {
+            padding-top: 20px;
+            border-top: 1px solid #444;
+            text-align: center;
+            color: #999;
+            font-size: 14px;
+        }
+
+        .cart-overlay {
+            position: fixed;
+            inset: 0;
+
+            background: rgba(0, 0, 0, 0.5);
+
+            z-index: 2000;
+
+            opacity: 0;
+            visibility: hidden;
+
+            transition: 0.3s;
+        }
+
+        .cart-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .cart-panel {
+            position: absolute;
+            top: 0;
+            right: 0;
+
+            width: 400px;
+            max-width: 100%;
+            height: 100%;
+
+            background: #fff;
+
+            display: flex;
+            flex-direction: column;
+
+            transform: translateX(100%);
+            transition: 0.3s;
+        }
+
+        .cart-overlay.active .cart-panel {
+            transform: translateX(0);
+        }
+
+        .cart-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+
+            padding: 20px;
+
+            border-bottom: 1px solid #eee;
+        }
+
+        .cart-header h2 {
+            font-size: 22px;
+        }
+
+        .close-cart {
+            border: none;
+            background: none;
+            font-size: 25px;
+            cursor: pointer;
+        }
+
+        .cart-items {
+            flex: 1;
+            overflow-y: auto;
+            padding: 20px;
+        }
+
+        .empty-cart {
+            text-align: center;
+            color: #888;
+            padding: 50px 20px;
+        }
+
+        .cart-item {
+            display: flex;
+            gap: 12px;
+
+            padding: 12px 0;
+
+            border-bottom: 1px solid #eee;
+        }
+
+        .cart-item img {
+            width: 70px;
+            height: 70px;
+
+            object-fit: cover;
+            border-radius: 10px;
+        }
+
+        .cart-item-info {
+            flex: 1;
+        }
+
+        .cart-item-info h4 {
+            margin-bottom: 4px;
+        }
+
+        .cart-item-price {
+            color: #ff5722;
+            font-weight: bold;
+        }
+
+        .remove-item {
+            border: none;
+            background: none;
+
+            color: #e53935;
+
+            font-size: 13px;
+        }
+
+        .cart-footer {
+            padding: 20px;
+            border-top: 1px solid #eee;
+        }
+
+        .cart-total {
+            display: flex;
+            justify-content: space-between;
+
+            margin-bottom: 15px;
+
+            font-size: 20px;
+            font-weight: bold;
+        }
+
+        .checkout-btn {
+            width: 100%;
+
+            padding: 14px;
+
+            border: none;
+            border-radius: 8px;
+
+            background: #ff5722;
+            color: #fff;
+
+            font-size: 16px;
+            font-weight: bold;
+        }
+
+        .checkout-btn:hover {
+            background: #e64a19;
+        }
+
+        .payment-overlay {
+            position: fixed;
+            inset: 0;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            padding: 20px;
+
+            background: rgba(0, 0, 0, 0.65);
+
+            z-index: 3000;
+
+            opacity: 0;
+            visibility: hidden;
+
+            transition: 0.3s;
+        }
+
+        .payment-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .payment-modal {
+            width: 450px;
+            max-width: 100%;
+
+            max-height: 90vh;
+            overflow-y: auto;
+
+            background: #fff;
+
+            border-radius: 20px;
+
+            padding: 30px;
+
+            text-align: center;
+
+            transform: scale(0.9);
+            transition: 0.3s;
+        }
+
+        .payment-overlay.active .payment-modal {
+            transform: scale(1);
+        }
+
+        .payment-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+
+            margin-bottom: 15px;
+        }
+
+        .payment-header h2 {
+            color: #222;
+        }
+
+        .close-payment {
+            border: none;
+            background: none;
+
+            font-size: 25px;
+            color: #777;
+        }
+
+        .payment-subtitle {
+            color: #777;
+            margin-bottom: 15px;
+        }
+
+        .payment-total {
+            background: #fff5f0;
+
+            padding: 15px;
+
+            border-radius: 12px;
+
+            margin-bottom: 20px;
+        }
+
+        .payment-total span {
+            display: block;
+            color: #777;
+            font-size: 14px;
+        }
+
+        .payment-total strong {
+            display: block;
+
+            margin-top: 5px;
+
+            color: #ff5722;
+            font-size: 28px;
+        }
+
+        .qr-box {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+
+            padding: 15px;
+
+            background: #fff;
+
+            border: 1px solid #eee;
+            border-radius: 15px;
+
+            margin-bottom: 15px;
+        }
+
+        .qr-box img {
+            width: 220px;
+            height: 220px;
+        }
+
+        .payment-note {
+            background: #f5f5f5;
+
+            padding: 12px;
+
+            border-radius: 10px;
+
+            color: #666;
+            font-size: 13px;
+
+            margin-bottom: 20px;
+        }
+
+        .payment-method {
+            text-align: left;
+            margin-bottom: 20px;
+        }
+
+        .payment-method label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+        }
+
+        .payment-method select {
+            width: 100%;
+
+            padding: 12px;
+
+            border: 1px solid #ddd;
+            border-radius: 8px;
+
+            outline: none;
+        }
+
+        .payment-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .payment-actions button {
+            flex: 1;
+
+            padding: 13px;
+
+            border-radius: 8px;
+
+            font-weight: bold;
+        }
+
+        .cancel-payment {
+            border: 1px solid #ddd;
+            background: #fff;
+            color: #555;
+        }
+
+        .confirm-payment {
+            border: none;
+            background: #ff5722;
+            color: #fff;
+        }
+
+        .notification {
+            position: fixed;
+            right: 20px;
+            bottom: 20px;
+
+            padding: 15px 20px;
+
+            background: #222;
+            color: #fff;
+
+            border-radius: 10px;
+
+            z-index: 5000;
+
+            transform: translateY(100px);
+            opacity: 0;
+
+            transition: 0.3s;
+        }
+
+        .notification.show {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        @media (max-width: 1000px) {
+            .categories {
+                grid-template-columns: repeat(3, 1fr);
+            }
+
+            .products {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .coming-grid,
+            .benefits {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .nav-links {
+                gap: 12px;
+            }
+        }
+
+        @media (max-width: 700px) {
+            .navbar {
+                flex-wrap: wrap;
+                gap: 12px;
+            }
+
+            .nav-links {
+                order: 3;
+                width: 100%;
+
+                justify-content: center;
+
+                overflow-x: auto;
+            }
+
+            .hero {
+                height: 420px;
+            }
+
+            .hero-content h1 {
+                font-size: 38px;
+            }
+
+            .categories {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .products,
+            .coming-grid,
+            .benefits {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr;
+            }
+
+            .section {
+                padding: 50px 5%;
+            }
+
+            .cart-panel {
+                width: 100%;
+            }
+
+            .payment-modal {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header class="navbar">
+
+        <a href="#" class="logo">
+            <div class="logo-icon">🍛</div>
+
+            <div class="logo-text">
+                FoodStore
+                <small>អាហារ & ភេសជ្ជៈ</small>
+            </div>
+        </a>
+
+        <nav class="nav-links">
+            <a href="#home">ទំព័រដើម</a>
+            <a href="#menu">មុខម្ហូប</a>
+            <a href="#coming">នឹងមកដល់</a>
+            <a href="#benefits">អត្ថប្រយោជន៍</a>
+        </nav>
+
+        <button class="cart-btn" onclick="openCart()">
+            🛒 កន្ត្រក
+            <span id="cartCount">0</span>
+        </button>
+
+    </header>
+
+    <section class="hero" id="home">
+
+        <div class="slide active"
+            style="background-image: url('https://i.pinimg.com/736x/1b/bb/ba/1bbbba8f7cc9cc596c325fc1e164e364.jpg');">
+
+            <div class="hero-content">
+                <h1>Delicious Food</h1>
+
+                <p>
+                    រសជាតិឆ្ងាញ់ ស្រស់ថ្មី និងតម្លៃសមរម្យ
+                </p>
+
+                <a href="#menu" class="hero-btn">
+                    មើលមុខម្ហូប
+                </a>
+            </div>
+
+        </div>
+
+
+        <div class="slide"
+            style="background-image: url('https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=1600&q=80');">
+
+            <div class="hero-content">
+                <h1>Fresh Burger</h1>
+
+                <p>
+                    Burger ស្រស់ៗ រៀបចំជូនរាល់ថ្ងៃ
+                </p>
+
+                <a href="#menu" class="hero-btn">
+                    Order Now
+                </a>
+            </div>
+
+        </div>
+
+
+        <div class="slide"
+            style="background-image: url('https://images.unsplash.com/photo-1574071318508-1cdbab80d002?auto=format&fit=crop&w=1600&q=80');">
+
+            <div class="hero-content">
+                <h1>Hot Pizza</h1>
+
+                <p>
+                    Pizza ក្តៅៗ មានរសជាតិពិសេស
+                </p>
+
+                <a href="#menu" class="hero-btn">
+                    មើលមុខម្ហូប
+                </a>
+            </div>
+
+        </div>
+
+
+        <div class="slide"
+            style="background-image: url('https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?auto=format&fit=crop&w=1600&q=80');">
+
+            <div class="hero-content">
+                <h1>Fresh Drinks</h1>
+
+                <p>
+                    ភេសជ្ជៈត្រជាក់ៗ សម្រាប់ថ្ងៃក្តៅ
+                </p>
+
+                <a href="#menu" class="hero-btn">
+                    Order Now
+                </a>
+            </div>
+
+        </div>
+
+
+        <div class="slider-dots">
+            <button class="dot active" onclick="showSlide(0)"></button>
+            <button class="dot" onclick="showSlide(1)"></button>
+            <button class="dot" onclick="showSlide(2)"></button>
+            <button class="dot" onclick="showSlide(3)"></button>
+        </div>
+
+    </section>
+    <section class="section">
+
+        <div class="section-title">
+            <h2>ប្រភេទអាហារ</h2>
+            <p>ជ្រើសរើសអាហារដែលអ្នកចូលចិត្ត</p>
+        </div>
+
+        <div class="categories">
+
+            <div class="category-card">
+                <div class="category-icon">🍚</div>
+                <h3>Rice & Meals</h3>
+            </div>
+
+            <div class="category-card">
+                <div class="category-icon">🍔</div>
+                <h3>Burgers</h3>
+            </div>
+
+            <div class="category-card">
+                <div class="category-icon">🥤</div>
+                <h3>Drinks</h3>
+            </div>
+
+            <div class="category-card">
+                <div class="category-icon">🍰</div>
+                <h3>Desserts</h3>
+            </div>
+
+            <div class="category-card">
+                <div class="category-icon">🍟</div>
+                <h3>Snacks</h3>
+            </div>
+
+            <div class="category-card">
+                <div class="category-icon">🍕</div>
+                <h3>Pizza</h3>
+            </div>
+
+        </div>
+
+    </section>
+    <section class="section" id="menu">
+
+        <div class="section-title">
+            <h2>មុខម្ហូបពេញនិយម</h2>
+            <p>មុខម្ហូបឆ្ងាញ់ៗ ត្រៀមសម្រាប់អ្នក</p>
+        </div>
+
+
+        <div class="search-box">
+            <input type="text" id="searchInput" placeholder="🔍 ស្វែងរកមុខម្ហូប..." oninput="searchProducts()">
+        </div>
+
+
+        <div class="products" id="productsContainer">
+
+            <div class="product-card" data-name="Chicken Rice">
+
+                <img class="product-image"
+                    src="https://images.unsplash.com/photo-1512058564366-18510be2db19?auto=format&fit=crop&w=800&q=80"
+                    alt="Chicken Rice">
+
+                <div class="product-info">
+
+                    <h3>Chicken Rice</h3>
+
+                    <p class="product-description">
+                        បាយមាន់រសជាតិឆ្ងាញ់
+                    </p>
+
+                    <div class="product-bottom">
+                        <span class="price">$4.50</span>
+
+                        <button class="add-cart"
+                            onclick="addToCart('Chicken Rice', 4.50, 'https://images.unsplash.com/photo-1512058564366-18510be2db19?auto=format&fit=crop&w=800&q=80')">
+                            + បន្ថែម
+                        </button>
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="product-card" data-name="Pepperoni Pizza">
+
+                <img class="product-image"
+                    src="https://images.unsplash.com/photo-1574071318508-1cdbab80d002?auto=format&fit=crop&w=800&q=80"
+                    alt="Pepperoni Pizza">
+
+                <div class="product-info">
+
+                    <h3>Pepperoni Pizza</h3>
+
+                    <p class="product-description">
+                        Pizza ឈីស និង Pepperoni
+                    </p>
+
+                    <div class="product-bottom">
+                        <span class="price">$7.50</span>
+
+                        <button class="add-cart"
+                            onclick="addToCart('Pepperoni Pizza', 7.50, 'https://images.unsplash.com/photo-1574071318508-1cdbab80d002?auto=format&fit=crop&w=800&q=80')">
+                            + បន្ថែម
+                        </button>
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="product-card" data-name="Beef Burger">
+
+                <img class="product-image"
+                    src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=800&q=80"
+                    alt="Beef Burger">
+
+                <div class="product-info">
+
+                    <h3>Beef Burger</h3>
+
+                    <p class="product-description">
+                        Burger សាច់គោ និងបន្លែស្រស់
+                    </p>
+
+                    <div class="product-bottom">
+                        <span class="price">$5.50</span>
+
+                        <button class="add-cart"
+                            onclick="addToCart('Beef Burger', 5.50, 'https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=800&q=80')">
+                            + បន្ថែម
+                        </button>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="product-card" data-name="Iced Coffee">
+
+                <img class="product-image"
+                    src="https://images.unsplash.com/photo-1517701604599-bb29b565090c?auto=format&fit=crop&w=800&q=80"
+                    alt="Iced Coffee">
+
+                <div class="product-info">
+
+                    <h3>Iced Coffee</h3>
+
+                    <p class="product-description">
+                        កាហ្វេទឹកកកត្រជាក់ៗ
+                    </p>
+
+                    <div class="product-bottom">
+                        <span class="price">$2.50</span>
+
+                        <button class="add-cart"
+                            onclick="addToCart('Iced Coffee', 2.50, 'https://images.unsplash.com/photo-1517701604599-bb29b565090c?auto=format&fit=crop&w=800&q=80')">
+                            + បន្ថែម
+                        </button>
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="product-card" data-name="French Fries">
+
+                <img class="product-image"
+                    src="https://images.unsplash.com/photo-1573080496219-bb080dd4f877?auto=format&fit=crop&w=800&q=80"
+                    alt="French Fries">
+
+                <div class="product-info">
+
+                    <h3>French Fries</h3>
+
+                    <p class="product-description">
+                        ដំឡូងបារាំងចៀនស្រួយ
+                    </p>
+
+                    <div class="product-bottom">
+                        <span class="price">$2.00</span>
+
+                        <button class="add-cart"
+                            onclick="addToCart('French Fries', 2.00, 'https://images.unsplash.com/photo-1573080496219-bb080dd4f877?auto=format&fit=crop&w=800&q=80')">
+                            + បន្ថែម
+                        </button>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="product-card" data-name="Chocolate Cake">
+
+                <img class="product-image"
+                    src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=800&q=80"
+                    alt="Chocolate Cake">
+
+                <div class="product-info">
+
+                    <h3>Chocolate Cake</h3>
+
+                    <p class="product-description">
+                        នំ Chocolate ទន់ និងផ្អែម
+                    </p>
+
+                    <div class="product-bottom">
+                        <span class="price">$3.50</span>
+
+                        <button class="add-cart"
+                            onclick="addToCart('Chocolate Cake', 3.50, 'https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=800&q=80')">
+                            + បន្ថែម
+                        </button>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="product-card" data-name="Fresh Fruit Juice">
+
+                <img class="product-image"
+                    src="https://images.unsplash.com/photo-1600271886742-f049cd451bba?auto=format&fit=crop&w=800&q=80"
+                    alt="Fresh Fruit Juice">
+
+                <div class="product-info">
+
+                    <h3>Fresh Fruit Juice</h3>
+
+                    <p class="product-description">
+                        ទឹកផ្លែឈើស្រស់ៗ
+                    </p>
+
+                    <div class="product-bottom">
+                        <span class="price">$2.50</span>
+
+                        <button class="add-cart"
+                            onclick="addToCart('Fresh Fruit Juice', 2.50, 'https://images.unsplash.com/photo-1600271886742-f049cd451bba?auto=format&fit=crop&w=800&q=80')">
+                            + បន្ថែម
+                        </button>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="product-card" data-name="Chicken Sandwich">
+
+                <img class="product-image"
+                    src="https://images.unsplash.com/photo-1521390188846-e2a3a97453a0?auto=format&fit=crop&w=800&q=80"
+                    alt="Chicken Sandwich">
+
+                <div class="product-info">
+
+                    <h3>Chicken Sandwich</h3>
+
+                    <p class="product-description">
+                        Sandwich សាច់មាន់ស្រស់
+                    </p>
+
+                    <div class="product-bottom">
+                        <span class="price">$4.00</span>
+
+                        <button class="add-cart"
+                            onclick="addToCart('Chicken Sandwich', 4.00, 'https://images.unsplash.com/photo-1521390188846-e2a3a97453a0?auto=format&fit=crop&w=800&q=80')">
+                            + បន្ថែម
+                        </button>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <section class="section coming-soon" id="coming">
+
+        <div class="section-title">
+            <h2>មុខម្ហូបនឹងមកដល់</h2>
+            <p>ផលិតផលថ្មីៗនឹងមកដល់ឆាប់ៗនេះ</p>
+        </div>
+
+        <div class="coming-grid">
+
+            <div class="coming-card">
+                <div class="icon">🌮</div>
+                <h3>Tacos</h3>
+                <p>Coming Soon</p>
+            </div>
+
+            <div class="coming-card">
+                <div class="icon">🍜</div>
+                <h3>Noodles</h3>
+                <p>Coming Soon</p>
+            </div>
+
+            <div class="coming-card">
+                <div class="icon">🍩</div>
+                <h3>Donuts</h3>
+                <p>Coming Soon</p>
+            </div>
+
+            <div class="coming-card">
+                <div class="icon">🧋</div>
+                <h3>Bubble Tea</h3>
+                <p>Coming Soon</p>
+            </div>
+
+        </div>
+
+    </section>
+
+    <section class="section" id="benefits">
+
+        <div class="section-title">
+            <h2>ហេតុអ្វីជ្រើសរើស FoodStore?</h2>
+            <p>សេវាកម្មល្អ និងអាហារដែលមានគុណភាព</p>
+        </div>
+
+        <div class="benefits">
+
+            <div class="benefit-card">
+                <div class="benefit-icon">🚚</div>
+                <h3>Fast Delivery</h3>
+                <p>ដឹកជញ្ជូនលឿន និងងាយស្រួល</p>
+            </div>
+
+            <div class="benefit-card">
+                <div class="benefit-icon">🥗</div>
+                <h3>Fresh Food</h3>
+                <p>អាហារស្រស់ និងមានគុណភាព</p>
+            </div>
+
+            <div class="benefit-card">
+                <div class="benefit-icon">💰</div>
+                <h3>Good Price</h3>
+                <p>តម្លៃសមរម្យសម្រាប់អ្នក</p>
+            </div>
+
+            <div class="benefit-card">
+                <div class="benefit-icon">⭐</div>
+                <h3>Best Service</h3>
+                <p>សេវាកម្មរួសរាយ និងយកចិត្តទុកដាក់</p>
+            </div>
+
+        </div>
+
+    </section>
+
+    <footer>
+
+        <div class="footer-content">
+
+            <div>
+                <div class="footer-logo">🍔 FoodStore</div>
+
+                <p>
+                    ហាងអាហារ និងភេសជ្ជៈ
+                    ដែលផ្តល់ជូនអាហារឆ្ងាញ់ៗ
+                    ក្នុងតម្លៃសមរម្យ។
+                </p>
+            </div>
+
+            <div class="footer-links">
+
+                <h3>Menu</h3>
+
+                <a href="#home">ទំព័រដើម</a>
+                <a href="#menu">មុខម្ហូប</a>
+                <a href="#coming">នឹងមកដល់</a>
+
+            </div>
+
+            <div class="footer-links">
+
+                <h3>Contact</h3>
+
+                <a href="#">📞 +885 ... ...</a>
+                <a href="#">📧 foodonlinestor@gmail.com</a>
+                <a href="#">📍 Kampong Speu</a>
+
+            </div>
+
+        </div>
+
+        <div class="copyright">
+            © 2026 FoodStore. All Rights Reserved.
+        </div>
+
+    </footer>
+
+    <div class="cart-overlay" id="cartOverlay">
+
+        <div class="cart-panel">
+
+            <div class="cart-header">
+
+                <h2>🛒 កន្ត្រកទំនិញ</h2>
+
+                <button class="close-cart" onclick="closeCart()">
+                    ×
+                </button>
+
+            </div>
+
+
+            <div class="cart-items" id="cartItems">
+
+                <div class="empty-cart">
+                    🛒<br>
+                    កន្ត្រករបស់អ្នកទទេ
+                </div>
+
+            </div>
+
+
+            <div class="cart-footer">
+
+                <div class="cart-total">
+                    <span>សរុប</span>
+                    <span id="cartTotal">$0.00</span>
+                </div>
+
+                <button class="checkout-btn" onclick="openPayment()">
+                    💳 បង់ប្រាក់
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="payment-overlay" id="paymentOverlay">
+
+        <div class="payment-modal">
+
+            <div class="payment-header">
+
+                <h2>💳 បង់ប្រាក់</h2>
+
+                <button class="close-payment" onclick="closePayment()">
+                    ×
+                </button>
+
+            </div>
+
+
+            <p class="payment-subtitle">
+                សូមស្កេន QR Code ដើម្បីបង់ប្រាក់
+            </p>
+
+
+            <div class="payment-total">
+
+                <span>ចំនួនទឹកប្រាក់ត្រូវបង់</span>
+
+                <strong id="paymentTotal">
+                    $0.00
+                </strong>
+
+            </div>
+
+
+            <div class="payment-method">
+
+                <label for="paymentMethod">
+                    ជ្រើសរើសវិធីបង់ប្រាក់
+                </label>
+
+                <select id="paymentMethod">
+                    <option value="qr">📱 QR Payment</option>
+                    <option value="cash">💵 Cash on Delivery</option>
+                </select>
+
+            </div>
+
+
+            <div class="qr-box">
+
+                <img id="qrImage"
+                    src="https://link.payway.com.kh/images/khqr-currency-icon.svg"
+                    alt="Demo QR Code">
+
+            </div>
+
+
+            <div class="payment-note">
+                ⚠️ QR នេះជា <strong>Demo QR</strong> សម្រាប់ Website Project។
+                ប្រសិនបើអ្នកមាន QR ABA / Wing ពិត
+                អ្នកអាចយកមកជំនួសរូបនេះបាន។
+            </div>
+
+
+            <div class="payment-actions">
+
+                <button class="cancel-payment" onclick="closePayment()">
+                    បោះបង់
+                </button>
+
+                <button class="confirm-payment" onclick="confirmPayment()">
+                    ✅ ខ្ញុំបានបង់ប្រាក់
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="notification" id="notification">
+        បានបន្ថែមទៅក្នុងកន្ត្រក ✅
+    </div>
+
+    <script>
+
+        let cart = JSON.parse(localStorage.getItem("foodStoreCart")) || [];
+        let currentSlide = 0;
+
+        const slides = document.querySelectorAll(".slide");
+        const dots = document.querySelectorAll(".dot");
+
+
+        function showSlide(index) {
+
+            slides.forEach((slide) => {
+                slide.classList.remove("active");
+            });
+
+            dots.forEach((dot) => {
+                dot.classList.remove("active");
+            });
+
+            slides[index].classList.add("active");
+            dots[index].classList.add("active");
+
+            currentSlide = index;
+        }
+
+
+        setInterval(() => {
+
+            currentSlide++;
+
+            if (currentSlide >= slides.length) {
+                currentSlide = 0;
+            }
+
+            showSlide(currentSlide);
+
+        }, 5000);
+
+        function addToCart(name, price, image) {
+
+            const existingItem = cart.find(
+                item => item.name === name
+            );
+
+
+            if (existingItem) {
+
+                existingItem.quantity++;
+
+            } else {
+
+                cart.push({
+                    name: name,
+                    price: price,
+                    image: image,
+                    quantity: 1
+                });
+
+            }
+
+
+            saveCart();
+
+            showNotification(
+                `${name} បានបន្ថែមទៅក្នុងកន្ត្រក ✅`
+            );
+        }
+
+        function saveCart() {
+
+            localStorage.setItem(
+                "foodStoreCart",
+                JSON.stringify(cart)
+            );
+
+            updateCart();
+        }
+        function updateCart() {
+
+            const cartItems = document.getElementById("cartItems");
+            const cartCount = document.getElementById("cartCount");
+            const cartTotal = document.getElementById("cartTotal");
+
+
+            let totalItems = 0;
+            let totalPrice = 0;
+
+
+            cart.forEach(item => {
+
+                totalItems += item.quantity;
+
+                totalPrice +=
+                    item.price * item.quantity;
+
+            });
+
+
+            cartCount.textContent = totalItems;
+
+            cartTotal.textContent =
+                `$${totalPrice.toFixed(2)}`;
+
+
+            if (cart.length === 0) {
+
+                cartItems.innerHTML = `
+                    <div class="empty-cart">
+                        🛒<br>
+                        កន្ត្រករបស់អ្នកទទេ
+                    </div>
+                `;
+
+                return;
+            }
+
+
+            cartItems.innerHTML = cart.map(
+                (item, index) => {
+
+                    return `
+                        <div class="cart-item">
+
+                            <img
+                                src="${item.image}"
+                                alt="${item.name}"
+                            >
+
+                            <div class="cart-item-info">
+
+                                <h4>
+                                    ${item.name}
+                                </h4>
+
+                                <div>
+                                    ចំនួន:
+                                    ${item.quantity}
+                                </div>
+
+                                <div class="cart-item-price">
+                                    $${(
+                            item.price *
+                            item.quantity
+                        ).toFixed(2)}
+                                </div>
+
+                                <button
+                                    class="remove-item"
+                                    onclick="removeFromCart(${index})">
+                                    លុប
+                                </button>
+
+                            </div>
+
+                        </div>
+                    `;
+
+                }
+            ).join("");
+        }
+        function removeFromCart(index) {
+
+            cart.splice(index, 1);
+
+            saveCart();
+
+            showNotification(
+                "បានលុបចេញពីកន្ត្រក 🗑️"
+            );
+        }
+
+        function openCart() {
+
+            document
+                .getElementById("cartOverlay")
+                .classList.add("active");
+
+            updateCart();
+        }
+
+        function closeCart() {
+
+            document
+                .getElementById("cartOverlay")
+                .classList.remove("active");
+        }
+
+        function openPayment() {
+
+            if (cart.length === 0) {
+
+                showNotification(
+                    "សូមបន្ថែមមុខម្ហូបជាមុនសិន 🛒"
+                );
+
+                return;
+            }
+
+
+            let total = 0;
+
+            cart.forEach(item => {
+
+                total +=
+                    item.price * item.quantity;
+
+            });
+
+
+            document.getElementById(
+                "paymentTotal"
+            ).textContent =
+                `$${total.toFixed(2)}`;
+
+
+            document
+                .getElementById("paymentOverlay")
+                .classList.add("active");
+        }
+
+        function closePayment() {
+
+            document
+                .getElementById("paymentOverlay")
+                .classList.remove("active");
+        }
+
+        function confirmPayment() {
+
+            if (cart.length === 0) {
+                return;
+            }
+
+
+            cart = [];
+
+            saveCart();
+
+            closePayment();
+            closeCart();
+
+
+            showNotification(
+                "ការបង់ប្រាក់បានជោគជ័យ! សូមអរគុណ ❤️"
+            );
+        }
+
+        function searchProducts() {
+
+            const searchValue =
+                document
+                    .getElementById("searchInput")
+                    .value
+                    .toLowerCase();
+
+
+            const products =
+                document.querySelectorAll(
+                    ".product-card"
+                );
+
+
+            products.forEach(product => {
+
+                const name =
+                    product
+                        .dataset
+                        .name
+                        .toLowerCase();
+
+
+                if (name.includes(searchValue)) {
+
+                    product.style.display = "";
+
+                } else {
+
+                    product.style.display = "none";
+
+                }
+
+            });
+        }
+
+        function showNotification(message) {
+
+            const notification =
+                document.getElementById(
+                    "notification"
+                );
+
+
+            notification.textContent = message;
+
+            notification.classList.add("show");
+
+
+            setTimeout(() => {
+
+                notification.classList.remove(
+                    "show"
+                );
+
+            }, 2500);
+        }
+
+        document
+            .getElementById("paymentOverlay")
+            .addEventListener("click", function (event) {
+
+                if (event.target === this) {
+                    closePayment();
+                }
+
+            });
+
+
+        document
+            .getElementById("cartOverlay")
+            .addEventListener("click", function (event) {
+
+                if (event.target === this) {
+                    closeCart();
+                }
+
+            });
+
+        updateCart();
+
+    </script>
+
+</body>
+
+</html>
